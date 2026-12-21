@@ -1,3 +1,4 @@
+import RedeSaude from "./RedeSaude";
 import ProducoesResidentes from "./ProducoesResidentes";
 import { culturaImg } from "../assets";
 import { useState } from "react";
@@ -6,7 +7,7 @@ import { municipiosVGeres } from "../data/municipios";
 import { culturaMunicipios } from "../data/cultura";
 
 interface Props { municipio: Municipio }
-type SubAba = "dados" | "comparativo" | "cultura" | "producoes";
+type SubAba = "dados" | "rede" | "comparativo" | "cultura" | "producoes";
 
 // ── Médias regionais (calculadas uma vez) ────────────────────────────────────
 const n = municipiosVGeres.length;
@@ -77,6 +78,9 @@ export default function AbaMunicipio({ municipio: m }: Props) {
         <button onClick={() => setSubAba("dados")} className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${activeSubAba === "dados" ? "bg-blue-700 text-white shadow" : "bg-white border border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700"}`}>
           Diagnóstico Situacional
         </button>
+        <button onClick={() => setSubAba("rede")} className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${activeSubAba === "rede" ? "bg-blue-700 text-white shadow" : "bg-white border border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700"}`}>
+          Rede de Saúde
+        </button>
         <button onClick={() => setSubAba("comparativo")} className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${activeSubAba === "comparativo" ? "bg-green-700 text-white shadow" : "bg-white border border-gray-200 text-gray-600 hover:border-green-300 hover:text-green-700"}`}>
           Comparativo Regional
         </button>
@@ -89,6 +93,7 @@ export default function AbaMunicipio({ municipio: m }: Props) {
       </div>
 
       {activeSubAba === "dados"       && <DadosView m={m} />}
+      {activeSubAba === "rede" && <RedeSaude nome={m.nome} />}
       {activeSubAba === "comparativo" && <ComparativoView m={m} rank={rank} />}
       {activeSubAba === "cultura"     && <CulturaView m={m} cultura={cultura} />}
       {activeSubAba === "producoes" && <ProducoesResidentes municipioId={m.id} municipioNome={m.nome} />}
