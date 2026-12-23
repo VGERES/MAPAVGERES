@@ -62,6 +62,7 @@ export default function AbaMunicipio({ municipio: m }: Props) {
           <div>
             <h2 className="text-xl font-bold">{m.nome}</h2>
             <p className="text-blue-200 text-xs mt-0.5">Cód. IBGE: {m.codigoIBGE} • 5ª Região de Saúde de Pernambuco</p>
+            <p className="text-blue-200 text-xs">Fonte dos indicadores: Diagnóstico Situacional da V GERES 2024–2025</p>
             <p className="text-blue-100 text-sm mt-1">{m.atividadeEconomica}</p>
           </div>
           <IDHBadge idh={m.idh} />
@@ -368,6 +369,7 @@ function ComparativoView({ m, rank }: { m: Municipio; rank: (fn: (m: Municipio) 
               );
             })}
           </div>
+          <p className="text-xs text-gray-400 mt-3">Fonte: Diagnóstico Situacional da V GERES 2024–2025.</p>
         </div>
       ))}
 
@@ -514,6 +516,7 @@ function Secao({ titulo, icone, children }: { titulo: string; icone: string; chi
         {titulo}
       </h3>
       {children}
+      <p className="text-xs text-gray-400 mt-3">Fonte: Diagnóstico Situacional da V GERES 2024–2025.</p>
     </div>
   );
 }
