@@ -68,7 +68,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 11, tuberculose: 9, hipertensao: 6654, taxaPrevalenciaHipertensao: 16.01, diabetes: 2497, taxaPrevalenciaDiabetes: 6.0,
   },
   {
-    id: "angelim", nome: "Angelim", codigoIBGE: 2600856,
+    id: "angelim", nome: "Angelim", codigoIBGE: 2601003,
     idh: 0.572, pibPerCapita: 12588.25, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 64.69, receitaSaude: 17.92, despesaHabitante: 5522.31,
     analfabetismo: 23.2, extremaPobreza: 27.85, populacaoTotal: 10241,
@@ -119,7 +119,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 0, hipertensao: 2594, taxaPrevalenciaHipertensao: 28.57, diabetes: 963, taxaPrevalenciaDiabetes: 10.6,
   },
   {
-    id: "caetes", nome: "Caetés", codigoIBGE: 2603009,
+    id: "caetes", nome: "Caetés", codigoIBGE: 2603207,
     idh: 0.522, pibPerCapita: 14578.59, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 29.41, receitaSaude: 19.76, despesaHabitante: 3970.7,
     analfabetismo: 26.0, extremaPobreza: 42.77, populacaoTotal: 28827,
@@ -136,7 +136,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 2, hipertensao: 3823, taxaPrevalenciaHipertensao: 13.26, diabetes: 1484, taxaPrevalenciaDiabetes: 5.14,
   },
   {
-    id: "calcado", nome: "Calçado", codigoIBGE: 2603207,
+    id: "calcado", nome: "Calçado", codigoIBGE: 2603306,
     idh: 0.566, pibPerCapita: 10497.94, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 38.14, receitaSaude: 16.35, despesaHabitante: 4835.13,
     analfabetismo: 24.0, extremaPobreza: 30.24, populacaoTotal: 11093,
@@ -153,7 +153,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 1, hipertensao: 1864, taxaPrevalenciaHipertensao: 16.8, diabetes: 807, taxaPrevalenciaDiabetes: 7.27,
   },
   {
-    id: "canhotinho", nome: "Canhotinho", codigoIBGE: 2603900,
+    id: "canhotinho", nome: "Canhotinho", codigoIBGE: 2603702,
     idh: 0.541, pibPerCapita: 10232.04, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 54.47, receitaSaude: 18.57, despesaHabitante: 4389.91,
     analfabetismo: 24.6, extremaPobreza: 23.79, populacaoTotal: 24329,
@@ -170,7 +170,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 1, tuberculose: 16, hipertensao: 4616, taxaPrevalenciaHipertensao: 18.97, diabetes: 2173, taxaPrevalenciaDiabetes: 8.93,
   },
   {
-    id: "capoeiras", nome: "Capoeiras", codigoIBGE: 2604007,
+    id: "capoeiras", nome: "Capoeiras", codigoIBGE: 2603801,
     idh: 0.549, pibPerCapita: 12173.46, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 36.05, receitaSaude: 15.25, despesaHabitante: 5007.36,
     analfabetismo: 24.5, extremaPobreza: 26.23, populacaoTotal: 18338,
@@ -187,7 +187,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 1, tuberculose: 3, hipertensao: 3353, taxaPrevalenciaHipertensao: 18.28, diabetes: 1261, taxaPrevalenciaDiabetes: 6.87,
   },
   {
-    id: "correntes", nome: "Correntes", codigoIBGE: 2604601,
+    id: "correntes", nome: "Correntes", codigoIBGE: 2604700,
     idh: 0.536, pibPerCapita: 10477.19, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 60.3, receitaSaude: 22.53, despesaHabitante: 4481.53,
     analfabetismo: 23.7, extremaPobreza: 20.16, populacaoTotal: 17131,
@@ -238,7 +238,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 1, tuberculose: 0, hipertensao: 3258, taxaPrevalenciaHipertensao: 18.98, diabetes: 1427, taxaPrevalenciaDiabetes: 8.32,
   },
   {
-    id: "itaiba", nome: "Itaíba", codigoIBGE: 2607307,
+    id: "itaiba", nome: "Itaíba", codigoIBGE: 2607505,
     idh: 0.51, pibPerCapita: 10789.31, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 32.07, receitaSaude: 16.33, despesaHabitante: 3627.96,
     analfabetismo: 29.66, extremaPobreza: 27.48, populacaoTotal: 32650,
@@ -255,7 +255,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 10, tuberculose: 4, hipertensao: 5161, taxaPrevalenciaHipertensao: 15.8, diabetes: 1755, taxaPrevalenciaDiabetes: 5.37,
   },
   {
-    id: "jucati", nome: "Jucati", codigoIBGE: 2607503,
+    id: "jucati", nome: "Jucati", codigoIBGE: 2608255,
     idh: 0.55, pibPerCapita: 11197.05, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 42.16, receitaSaude: 22.02, despesaHabitante: 5325.12,
     analfabetismo: 22.94, extremaPobreza: 24.71, populacaoTotal: 11517,
@@ -272,7 +272,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 1, hipertensao: 2235, taxaPrevalenciaHipertensao: 19.4, diabetes: 1010, taxaPrevalenciaDiabetes: 8.76,
   },
   {
-    id: "jupi", nome: "Jupi", codigoIBGE: 2607604,
+    id: "jupi", nome: "Jupi", codigoIBGE: 2608305,
     idh: 0.575, pibPerCapita: 14274.96, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 56.41, receitaSaude: 15.76, despesaHabitante: 6306.0,
     analfabetismo: 21.71, extremaPobreza: 23.09, populacaoTotal: 15329,
@@ -289,7 +289,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 4, hipertensao: 3556, taxaPrevalenciaHipertensao: 23.19, diabetes: 1683, taxaPrevalenciaDiabetes: 10.97,
   },
   {
-    id: "lagoa-do-ouro", nome: "Lagoa do Ouro", codigoIBGE: 2607901,
+    id: "lagoa-do-ouro", nome: "Lagoa do Ouro", codigoIBGE: 2608602,
     idh: 0.525, pibPerCapita: 10467.09, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 50.29, receitaSaude: 22.73, despesaHabitante: 6091.26,
     analfabetismo: 27.6, extremaPobreza: 26.09, populacaoTotal: 11933,
@@ -306,7 +306,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 3, tuberculose: 4, hipertensao: 2910, taxaPrevalenciaHipertensao: 24.38, diabetes: 1000, taxaPrevalenciaDiabetes: 8.38,
   },
   {
-    id: "lajedo", nome: "Lajedo", codigoIBGE: 2608404,
+    id: "lajedo", nome: "Lajedo", codigoIBGE: 2608800,
     idh: 0.611, pibPerCapita: 14323.21, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 59.31, receitaSaude: 27.74, despesaHabitante: 4856.02,
     analfabetismo: 18.1, extremaPobreza: 13.16, populacaoTotal: 39582,
@@ -323,7 +323,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 3, tuberculose: 16, hipertensao: 4758, taxaPrevalenciaHipertensao: 12.02, diabetes: 2077, taxaPrevalenciaDiabetes: 5.24,
   },
   {
-    id: "palmeirina", nome: "Palmeirina", codigoIBGE: 2610400,
+    id: "palmeirina", nome: "Palmeirina", codigoIBGE: 2610103,
     idh: 0.549, pibPerCapita: 10648.42, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 40.15, receitaSaude: 21.67, despesaHabitante: 6395.36,
     analfabetismo: 24.9, extremaPobreza: 22.85, populacaoTotal: 7031,
@@ -340,7 +340,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 0, hipertensao: 1600, taxaPrevalenciaHipertensao: 22.75, diabetes: 775, taxaPrevalenciaDiabetes: 11.02,
   },
   {
-    id: "paranatama", nome: "Paranatama", codigoIBGE: 2610509,
+    id: "paranatama", nome: "Paranatama", codigoIBGE: 2610301,
     idh: 0.537, pibPerCapita: 24618.65, atividadeEconomica: "Agricultura",
     saneamentoAdequado: 3.0, receitaSaude: 31.3, despesaHabitante: 6272.06,
     analfabetismo: 24.0, extremaPobreza: 34.36, populacaoTotal: 12199,
@@ -357,7 +357,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 0, tuberculose: 7, hipertensao: 3208, taxaPrevalenciaHipertensao: 26.29, diabetes: 1194, taxaPrevalenciaDiabetes: 9.78,
   },
   {
-    id: "saloa", nome: "Saloá", codigoIBGE: 2612109,
+    id: "saloa", nome: "Saloá", codigoIBGE: 2612307,
     idh: 0.559, pibPerCapita: 10771.47, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 49.76, receitaSaude: 19.33, despesaHabitante: 6142.52,
     analfabetismo: 25.8, extremaPobreza: 29.48, populacaoTotal: 13836,
@@ -391,7 +391,7 @@ export const municipiosVGeres: Municipio[] = [
     hanseniase: 5, tuberculose: 2, hipertensao: 4476, taxaPrevalenciaHipertensao: 18.77, diabetes: 2108, taxaPrevalenciaDiabetes: 8.84,
   },
   {
-    id: "terezinha", nome: "Terezinha", codigoIBGE: 2615003,
+    id: "terezinha", nome: "Terezinha", codigoIBGE: 2615102,
     idh: 0.545, pibPerCapita: 10463.31, atividadeEconomica: "Agropecuária",
     saneamentoAdequado: 43.2, receitaSaude: 18.62, despesaHabitante: 6875.57,
     analfabetismo: 28.0, extremaPobreza: 26.1, populacaoTotal: 6513,
