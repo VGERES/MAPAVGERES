@@ -1,3 +1,4 @@
+import ibge from "./ibge.json";
 export interface Municipio {
   id: string;
   nome: string;
@@ -411,3 +412,9 @@ export const municipiosVGeres: Municipio[] = [
 
 export const getMunicipioById = (id: string) =>
   municipiosVGeres.find((m) => m.id === id);
+
+// PIB per capita atualizado automaticamente (scripts/fetch-ibge.mjs); sem dado, fica o valor acima
+for (const m of municipiosVGeres) {
+  const v = (ibge.pib as Record<string, number>)[String(m.codigoIBGE).slice(0, 6)];
+  if (v) m.pibPerCapita = v;
+}
