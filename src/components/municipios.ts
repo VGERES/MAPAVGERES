@@ -1,3 +1,4 @@
+import ibge from "./ibge.json";
 export interface Municipio {
   id: string;
   nome: string;
@@ -56,7 +57,7 @@ export const municipiosVGeres: Municipio[] = [
     saneamentoAdequado: 45.51, receitaSaude: 17.22, despesaHabitante: 4043.83,
     analfabetismo: 29.8, extremaPobreza: 31.96, populacaoTotal: 41548,
     popBranca: 10723, popPreta: 2594, popAmarela: 34, popParda: 23446, popIndigena: 4745,
-    popUrbana: 26976, pctPopUrbana: 65, popRural: 14572, pctPopRural: 35,
+    popUrbana: 26976, pctPopUrbana: 65, popRural: 14572, pctPopRural: 37,
     nrComunidadesQuilombolas: 7, popQuilombolas: 2304,
     comunidadesIndigenas: "Fulni-ô",
     comunidadesCredenciadas: "Quilombo; Sítio Bastiões; Sítio Macambira; Sítio Menino de Fora; Sítio Pinhão; Sítio Serra Preta; Tanquinhos.",
@@ -411,3 +412,9 @@ export const municipiosVGeres: Municipio[] = [
 
 export const getMunicipioById = (id: string) =>
   municipiosVGeres.find((m) => m.id === id);
+
+// PIB per capita atualizado automaticamente (scripts/fetch-ibge.mjs); sem dado, fica o valor acima
+for (const m of municipiosVGeres) {
+  const v = (ibge.pib as Record<string, number>)[String(m.codigoIBGE).slice(0, 6)];
+  if (v) m.pibPerCapita = v;
+}

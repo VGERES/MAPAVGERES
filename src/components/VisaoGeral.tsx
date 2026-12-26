@@ -1,3 +1,4 @@
+import ibge from "../data/ibge.json";
 import PainelDocumentosGestao from "./PainelDocumentosGestao";
 import { useState } from "react";
 import {
@@ -101,7 +102,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       <PainelDocumentosGestao onSelecionarMunicipio={onSelecionarMunicipio} />
 
       {/* ── POPULAÇÃO ── */}
-      <SecaoTitulo icone="" titulo="População" />
+      <SecaoTitulo icone="" titulo="População" fonte="Fonte: IBGE, Censo 2022. Dados quilombolas e de comunidades indígenas conforme o diagnóstico. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
@@ -217,22 +218,22 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── SOCIOECONÔMICO ── */}
-      <SecaoTitulo icone="" titulo="Indicadores Socioeconômicos — Médias Regionais" />
+      <SecaoTitulo icone="" titulo="Indicadores Socioeconômicos — Médias Regionais" fonte="Fonte: indicada em cada quadro. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <MediaCard titulo="IDH Médio" valor={mediaIDH} sub="Índice de 0 a 1" cor="blue" />
-        <MediaCard titulo="PIB per capita médio" valor={`R$ ${Number(mediaPIB).toLocaleString("pt-BR")}`} sub="Média regional" cor="green" />
-        <MediaCard titulo="Saneamento Adequado" valor={`${mediaSaneamento}%`} sub="Média dos municípios" cor="blue" />
-        <MediaCard titulo="Receita em Saúde" valor={`${mediaReceitaSaude}%`} sub="% da receita municipal" cor="green" />
+        <MediaCard titulo="IDH Médio" fonte={"PNUD/IPEA/FJP, Censo 2010"} valor={mediaIDH} sub="Índice de 0 a 1" cor="blue" />
+        <MediaCard titulo="PIB per capita médio" fonte={`IBGE, PIB dos Municípios${ibge.ano ? " " + ibge.ano : ""}`} valor={`R$ ${Number(mediaPIB).toLocaleString("pt-BR")}`} sub="Média regional" cor="green" />
+        <MediaCard titulo="Saneamento Adequado" fonte={"BDE, Condepe/Fidem, 2025"} valor={`${mediaSaneamento}%`} sub="Média dos municípios" cor="blue" />
+        <MediaCard titulo="Receita em Saúde" fonte={"SIOPS"} valor={`${mediaReceitaSaude}%`} sub="% da receita municipal" cor="green" />
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        <MediaCard titulo="Analfabetismo Médio" valor={`${mediaAnalfab}%`} sub="% da população" cor="orange" />
-        <MediaCard titulo="Extrema Pobreza Média" valor={`${mediaPobreza}%`} sub="% da população" cor="red" />
-        <MediaCard titulo="Despesa por Habitante" valor={`R$ ${Number(mediaDespHab).toLocaleString("pt-BR")}`} sub="Média dos municípios" cor="green" />
+        <MediaCard titulo="Analfabetismo Médio" fonte={"IBGE, Censo 2022"} valor={`${mediaAnalfab}%`} sub="% da população" cor="orange" />
+        <MediaCard titulo="Extrema Pobreza Média" fonte={"BDE, Condepe/Fidem, 2025"} valor={`${mediaPobreza}%`} sub="% da população" cor="red" />
+        <MediaCard titulo="Despesa por Habitante" fonte={"SIOPS"} valor={`R$ ${Number(mediaDespHab).toLocaleString("pt-BR")}`} sub="Média dos municípios" cor="green" />
       </div>
 
       {/* ── MORTALIDADE ── */}
-      <SecaoTitulo icone="" titulo="Mortalidade (2025)" />
+      <SecaoTitulo icone="" titulo="Mortalidade (2025)" fonte="Fonte: SIM, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
@@ -249,7 +250,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── DOENÇAS CRÔNICAS ── */}
-      <SecaoTitulo icone="" titulo="Doenças Crônicas" />
+      <SecaoTitulo icone="" titulo="Doenças Crônicas" fonte="Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -316,7 +317,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── VIOLÊNCIAS ── */}
-      <SecaoTitulo icone="" titulo="Violências e Acidentes (2025)" />
+      <SecaoTitulo icone="" titulo="Violências e Acidentes (2025)" fonte="Fonte: SINAN, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
@@ -334,7 +335,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── DOENÇAS NEGLIGENCIADAS ── */}
-      <SecaoTitulo icone="" titulo="Doenças Negligenciadas e ISTs" />
+      <SecaoTitulo icone="" titulo="Doenças Negligenciadas e ISTs" fonte="Fonte: SINAN, via TabNet/DATASUS (2025; sífilis, 2024). Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm space-y-4">
         {/* Doenças negligenciadas */}
@@ -364,13 +365,14 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── COMPARATIVO REGIONAL ── */}
-      <SecaoTitulo icone="" titulo="Comparativo Regional — Todos os Municípios" />
+      <SecaoTitulo icone="" titulo="Comparativo Regional — Todos os Municípios" fonte="Fonte: IBGE (população, PIB, analfabetismo); PNUD/IPEA/FJP (IDH); SIOPS (receita e despesa); BDE/Condepe-Fidem (saneamento e pobreza); SIM e SINAN (mortalidade e agravos). Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <ComparativoRegional onSelecionarMunicipio={onSelecionarMunicipio} />
 
       {/* Lista de todos os municípios */}
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wide mb-3">Todos os Municípios</h3>
+        <p className="text-xs text-gray-400 mb-3">Fonte: IDH, PNUD/IPEA/FJP (Censo 2010); população, IBGE (Censo 2022).</p>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
           {[...municipiosVGeres].sort((a,b)=>a.nome.localeCompare(b.nome)).map((m) => (
             <button key={m.id} onClick={()=>onSelecionarMunicipio(m.id)}
@@ -387,11 +389,14 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
 
 // ── Componentes auxiliares ──────────────────────────────────────────
 
-function SecaoTitulo({ icone, titulo }: { icone: string; titulo: string }) {
+function SecaoTitulo({ titulo, fonte }: { icone: string; titulo: string; fonte: string }) {
   return (
-    <div className="flex items-center gap-2 pt-1">
-      <h2 className="text-sm font-bold text-gray-600 uppercase tracking-wider">{titulo}</h2>
-      <div className="flex-1 h-px bg-gray-200" />
+    <div className="pt-1">
+      <div className="flex items-center gap-2">
+        <h2 className="text-sm font-bold text-gray-600 uppercase tracking-wider">{titulo}</h2>
+        <div className="flex-1 h-px bg-gray-200" />
+      </div>
+      <p className="text-xs text-gray-400 mt-1">{fonte}</p>
     </div>
   );
 }
@@ -441,7 +446,7 @@ function CardResumo({ icone, titulo, valor, cor }: { icone: string; titulo: stri
   );
 }
 
-function MediaCard({ titulo, valor, sub, cor }: { titulo: string; valor: string; sub: string; cor: string }) {
+function MediaCard({ titulo, valor, sub, cor, fonte }: { titulo: string; valor: string; sub: string; cor: string; fonte: string }) {
   const cores: Record<string, string> = {
     blue:   "bg-blue-50 border-blue-200 text-blue-800",
     green:  "bg-green-50 border-green-200 text-green-800",
@@ -453,6 +458,7 @@ function MediaCard({ titulo, valor, sub, cor }: { titulo: string; valor: string;
       <p className="text-xs text-gray-500 uppercase font-medium">{titulo}</p>
       <p className="text-2xl font-bold mt-0.5">{valor}</p>
       <p className="text-xs text-gray-400 mt-0.5">{sub}</p>
+      <p className="text-gray-400 mt-1" style={{ fontSize: 10 }}>Fonte: {fonte}</p>
     </div>
   );
 }
