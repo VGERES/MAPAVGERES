@@ -250,7 +250,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       </div>
 
       {/* ── DOENÇAS CRÔNICAS ── */}
-      <SecaoTitulo icone="" titulo="Doenças Crônicas" fonte="Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
+      <SecaoTitulo icone="" titulo="Doenças Crônicas" fonte="Fonte: Diagnóstico Situacional." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -164,7 +164,7 @@ function DadosView({ m }: { m: Municipio }) {
         </Secao>
       </div>
 
-      <Secao titulo="Doenças Crônicas" fonte="Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
+      <Secao titulo="Doenças Crônicas" fonte="Fonte: Diagnóstico Situacional." icone="">
         <div className="grid grid-cols-2 gap-3">
           <CronicoCard nome="Hipertensão" casos={m.hipertensao}  taxa={m.taxaPrevalenciaHipertensao} cor="red"  />
           <CronicoCard nome="Diabetes"    casos={m.diabetes}     taxa={m.taxaPrevalenciaDiabetes}    cor="blue" />
@@ -195,7 +195,7 @@ function DadosView({ m }: { m: Municipio }) {
 }
 
 // ── ABA COMPARATIVO REGIONAL ─────────────────────────────────────────────────
-const FONTES_GRUPO: Record<string, string> = {"Indicadores Socioeconômicos": "Fonte: PIB per capita: IBGE. IDHM: PNUD/IPEA/FJP, com base no Censo 2010. Receita e despesa em saúde: SIOPS. Saneamento e extrema pobreza: BDE, Condepe/Fidem (2025). Analfabetismo: IBGE, Censo 2022. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Mortalidade (2025)": "Fonte: SIM, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Violências (2025)": "Fonte: SINAN, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Doenças Crônicas": "Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Doenças Negligenciadas": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "ISTs": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)."};
+const FONTES_GRUPO: Record<string, string> = {"Indicadores Socioeconômicos": "Fonte: PIB per capita: IBGE. IDHM: PNUD/IPEA/FJP, com base no Censo 2010. Receita e despesa em saúde: SIOPS. Saneamento e extrema pobreza: BDE, Condepe/Fidem (2025). Analfabetismo: IBGE, Censo 2022. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Mortalidade (2025)": "Fonte: SIM, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Violências (2025)": "Fonte: SINAN, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Doenças Crônicas": "Fonte: Diagnóstico Situacional.", "Doenças Negligenciadas": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "ISTs": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)."};
 
 function ComparativoView({ m, rank }: { m: Municipio; rank: (fn: (m: Municipio) => number, asc?: boolean) => number }) {
 
