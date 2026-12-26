@@ -62,7 +62,7 @@ export default function AbaMunicipio({ municipio: m }: Props) {
           <div>
             <h2 className="text-xl font-bold">{m.nome}</h2>
             <p className="text-blue-200 text-xs mt-0.5">Cód. IBGE: {m.codigoIBGE} • 5ª Região de Saúde de Pernambuco</p>
-            <p className="text-blue-200 text-xs">Fonte dos indicadores: Diagnóstico Situacional da V GERES 2024–2025</p>
+            <p className="text-blue-200 text-xs">Fonte: população, IBGE (Censo 2022); IDHM, PNUD/IPEA/FJP (Censo 2010)</p>
             <p className="text-blue-100 text-sm mt-1">{m.atividadeEconomica}</p>
           </div>
           <IDHBadge idh={m.idh} />
@@ -107,7 +107,7 @@ function DadosView({ m }: { m: Municipio }) {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Secao titulo="Indicadores Socioeconômicos" icone="">
+        <Secao titulo="Indicadores Socioeconômicos" fonte="Fonte: PIB per capita: IBGE. IDHM: PNUD/IPEA/FJP, com base no Censo 2010. Receita e despesa em saúde: SIOPS. Saneamento e extrema pobreza: BDE, Condepe/Fidem (2025). Analfabetismo: IBGE, Censo 2022. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
           <Linha label="IDH" valor={m.idh.toFixed(3)} destaque />
           <Linha label="PIB per capita" valor={`R$ ${m.pibPerCapita.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`} />
           <Linha label="Receita própria em saúde" valor={`${m.receitaSaude}%`} />
@@ -117,7 +117,7 @@ function DadosView({ m }: { m: Municipio }) {
           <Linha label="Extrema pobreza" valor={`${m.extremaPobreza}%`} />
         </Secao>
 
-        <Secao titulo="População por Raça/Cor" icone="">
+        <Secao titulo="População por Raça/Cor" fonte="Fonte: IBGE, Censo 2022. Dados quilombolas conforme o diagnóstico. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
           <RacaBar label="Parda"    valor={m.popParda}    total={m.populacaoTotal} cor="bg-amber-500" />
           <RacaBar label="Branca"   valor={m.popBranca}   total={m.populacaoTotal} cor="bg-blue-400" />
           <RacaBar label="Preta"    valor={m.popPreta}    total={m.populacaoTotal} cor="bg-gray-600" />
@@ -138,7 +138,7 @@ function DadosView({ m }: { m: Municipio }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Secao titulo="Mortalidade (2025)" icone="">
+        <Secao titulo="Mortalidade (2025)" fonte="Fonte: SIM, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
           <div className="grid grid-cols-2 gap-2 mb-3">
             <StatBox label="Óbitos Totais"          valor={m.obitosTotal}                 cor="gray"   />
             <StatBox label="Mort. Infantil/Fetal"   valor={m.mortalidadeInfantilFetal}    cor="red"    />
@@ -150,7 +150,7 @@ function DadosView({ m }: { m: Municipio }) {
           <Linha label="Óbitos mulheres em idade fértil" valor={m.obitosMulheresFerteis.toString()} />
         </Secao>
 
-        <Secao titulo="Violências e Causas Externas (2025)" icone="">
+        <Secao titulo="Violências e Causas Externas (2025)" fonte="Fonte: SINAN, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
           <div className="grid grid-cols-2 gap-2 mb-2">
             <StatBox label="Violência Doméstica"                  valor={m.violenciaDomestica}   cor="red"    />
             <StatBox label="Violência Interpessoal/Autoprovocada" valor={m.violenciaInterpessoal} cor="orange" />
@@ -164,14 +164,14 @@ function DadosView({ m }: { m: Municipio }) {
         </Secao>
       </div>
 
-      <Secao titulo="Doenças Crônicas" icone="">
+      <Secao titulo="Doenças Crônicas" fonte="Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
         <div className="grid grid-cols-2 gap-3">
           <CronicoCard nome="Hipertensão" casos={m.hipertensao}  taxa={m.taxaPrevalenciaHipertensao} cor="red"  />
           <CronicoCard nome="Diabetes"    casos={m.diabetes}     taxa={m.taxaPrevalenciaDiabetes}    cor="blue" />
         </div>
       </Secao>
 
-      <Secao titulo="Doenças Negligenciadas e ISTs" icone="">
+      <Secao titulo="Doenças Negligenciadas e ISTs" fonte="Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)." icone="">
         <div className="mb-2">
           <p className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-2">Doenças Negligenciadas</p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
@@ -195,6 +195,8 @@ function DadosView({ m }: { m: Municipio }) {
 }
 
 // ── ABA COMPARATIVO REGIONAL ─────────────────────────────────────────────────
+const FONTES_GRUPO: Record<string, string> = {"Indicadores Socioeconômicos": "Fonte: PIB per capita: IBGE. IDHM: PNUD/IPEA/FJP, com base no Censo 2010. Receita e despesa em saúde: SIOPS. Saneamento e extrema pobreza: BDE, Condepe/Fidem (2025). Analfabetismo: IBGE, Censo 2022. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Mortalidade (2025)": "Fonte: SIM, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Violências (2025)": "Fonte: SINAN, via TabNet/DATASUS (2025). Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Doenças Crônicas": "Fonte: dados de 2025; o diagnóstico não especifica o sistema de origem. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "Doenças Negligenciadas": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026).", "ISTs": "Fonte: SINAN, via TabNet/DATASUS. Compilado no Diagnóstico Situacional da V Região de Saúde (ESPPE, 2026)."};
+
 function ComparativoView({ m, rank }: { m: Municipio; rank: (fn: (m: Municipio) => number, asc?: boolean) => number }) {
 
   const grupos: Array<{
@@ -369,7 +371,7 @@ function ComparativoView({ m, rank }: { m: Municipio; rank: (fn: (m: Municipio) 
               );
             })}
           </div>
-          <p className="text-xs text-gray-400 mt-3">Fonte: Diagnóstico Situacional da V GERES 2024–2025.</p>
+          <p className="text-xs text-gray-400 mt-3">{FONTES_GRUPO[grupo.titulo]}</p>
         </div>
       ))}
 
@@ -509,14 +511,14 @@ function MiniStat({ label, valor }: { label: string; valor: string }) {
   );
 }
 
-function Secao({ titulo, icone, children }: { titulo: string; icone: string; children: React.ReactNode }) {
+function Secao({ titulo, icone, children, fonte }: { titulo: string; icone: string; children: React.ReactNode; fonte: string }) {
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
       <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wide mb-3 flex items-center gap-2">
         {titulo}
       </h3>
       {children}
-      <p className="text-xs text-gray-400 mt-3">Fonte: Diagnóstico Situacional da V GERES 2024–2025.</p>
+      <p className="text-xs text-gray-400 mt-3">{fonte}</p>
     </div>
   );
 }
