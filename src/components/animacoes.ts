@@ -2,26 +2,24 @@
 const BLOCOS = ".rounded-xl, .rounded-2xl";
 const NUM = /^(\D{0,4}?)(\d{1,3}(?:\.\d{3})+|\d+)([.,]\d+)?(\s?%)?$/;
 
+// Efeito "calculando": os dígitos giram e travam da esquerda para a direita.
 function contar(no: Text) {
   const final = no.data;
-  const m = final.match(NUM);
-  if (!m) return;
-  let [, pre, int, dec = "", suf = ""] = m;
-  if (int.startsWith("0.")) { dec = int.slice(1); int = "0"; } // ex.: IDH 0.555
-  const milhar = int.includes(".");
-  const sep = dec.charAt(0);
-  const casas = dec ? dec.length - 1 : 0;
-  const alvo = Number(int.replace(/\./g, "") + (dec ? "." + dec.slice(1) : ""));
-  let escrito = final;
+  if (!NUM.test(final)) return;
+  const total = final.replace(/\D/g, "").length;
+  if (no.parentElement) no.parentElement.style.fontVariantNumeric = "tabular-nums"; // evita tremer
+  let escrito = final, ultimo = 0;
   const inicio = performance.now();
   const passo = (t: number) => {
     if (no.data !== escrito) return; // o site trocou o valor: não sobrescrever
-    const p = Math.min(1, (t - inicio) / 1400);
+    const p = Math.min(1, (t - inicio) / 2000);
     if (p === 1) { no.data = final; return; }
-    const v = alvo * (1 - Math.pow(1 - p, 3));
-    let [a, b] = v.toFixed(casas).split(".");
-    if (milhar) a = Number(a).toLocaleString("pt-BR");
-    no.data = escrito = pre + a + (b ? sep + b : "") + suf;
+    if (t - ultimo > 60) {
+      ultimo = t;
+      const travados = Math.floor(Math.max(0, (p - 0.4) / 0.6) * total);
+      let n = 0;
+      no.data = escrito = final.replace(/\d/g, (d) => (n++ < travados ? d : String(Math.floor(Math.random() * 10))));
+    }
     requestAnimationFrame(passo);
   };
   requestAnimationFrame(passo);
@@ -29,10 +27,12 @@ function contar(no: Text) {
 
 function animar(el: HTMLElement) {
   el.style.opacity = "";
-  el.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }],
-    { duration: 600, easing: "cubic-bezier(.2,.7,.2,1)" });
+  el.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }],
+    { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" });
+  // cada bloco anima só o que é dele; o que está em blocos internos espera a própria vez
+  const meu = (n: Element | null) => n?.closest(BLOCOS) === el;
   el.querySelectorAll<HTMLElement>('[style*="width:"]').forEach((b) => {
-    if (b.style.width.endsWith("%"))
+    if (meu(b) && b.style.width.endsWith("%"))
       b.animate([{ width: "0%" }, { width: b.style.width }], { duration: 1200, easing: "ease-out" });
   });
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -41,7 +41,7 @@ function animar(el: HTMLElement) {
     const no = w.currentNode as Text;
     // só os números grandes, e cada um uma única vez
     const pai = no.parentElement;
-    if (pai && !pai.dataset.contado && parseFloat(getComputedStyle(pai).fontSize) >= 18) nos.push(no);
+    if (pai && meu(pai) && !pai.dataset.contado && parseFloat(getComputedStyle(pai).fontSize) >= 18) nos.push(no);
   }
   nos.forEach((no) => { no.parentElement!.dataset.contado = "1"; contar(no); });
 }
