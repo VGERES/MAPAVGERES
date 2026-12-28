@@ -1,3 +1,4 @@
+import ProducoesResidentes from "./ProducoesResidentes";
 import ibge from "../data/ibge.json";
 import PainelDocumentosGestao from "./PainelDocumentosGestao";
 import { useState } from "react";
@@ -102,6 +103,7 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
       <PainelDocumentosGestao onSelecionarMunicipio={onSelecionarMunicipio} />
 
       {/* ── POPULAÇÃO ── */}
+      <ProducoesResidentes municipioId="todos" municipioNome="V GERES" />
       <SecaoTitulo icone="" titulo="População" fonte="Fonte: IBGE, Censo 2022. Dados quilombolas e de comunidades indígenas conforme o diagnóstico. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
