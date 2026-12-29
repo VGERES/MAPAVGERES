@@ -1,3 +1,4 @@
+import { DocumentosMunicipio } from "./PainelDocumentosGestao";
 import RedeSaude from "./RedeSaude";
 import ProducoesResidentes from "./ProducoesResidentes";
 import { culturaImg } from "../assets";
@@ -93,6 +94,7 @@ export default function AbaMunicipio({ municipio: m }: Props) {
         </button>
       </div>
 
+      {activeSubAba === "dados" && <DocumentosMunicipio codigo={m.codigoIBGE} />}
       {activeSubAba === "dados"       && <DadosView m={m} />}
       {activeSubAba === "rede" && <RedeSaude nome={m.nome} />}
       {activeSubAba === "comparativo" && <ComparativoView m={m} rank={rank} />}

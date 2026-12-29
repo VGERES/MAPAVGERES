@@ -90,3 +90,33 @@ export default function PainelDocumentosGestao({ onSelecionarMunicipio }: { onSe
     </section>
   );
 }
+
+export function DocumentosMunicipio({ codigo }: { codigo: number }) {
+  const cod = String(codigo).slice(0, 6);
+  const rows = (dados.rows as Linha[]).filter((r) => r.ibgeCode === cod);
+  const atualizado = dados.sourceUpdatedAt ? new Date(dados.sourceUpdatedAt + "T12:00:00").toLocaleDateString("pt-BR") : null;
+  return (
+    <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm mb-4">
+      <h3 className="text-sm font-bold text-gray-700 uppercase tracking-wide">Documentos de gestão (DigiSUS)</h3>
+      <p className="mt-1 mb-3 text-xs text-gray-500">Ciclo do Plano de Saúde 2026–2029 · Exercício {ANO}</p>
+      {!dados.rows.length ? (
+        <p className="text-sm text-gray-600">Os dados do DigiSUS não foram carregados nesta publicação.</p>
+      ) : (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8 }}>
+          {COLUNAS.map(([titulo, ins]) => {
+            const r = rows.filter((x) => x.instrument === ins && (ins === "Plano de Saúde" || x.exercise === String(ANO))).pop();
+            return (
+              <div key={titulo} className="rounded-lg border border-gray-200 p-3">
+                <p className="text-xs font-semibold text-gray-600 mb-2">{titulo}</p>
+                <Tag s={r?.status ?? null} />
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <p className="mt-3 text-xs text-gray-400">
+        Fonte: <a href={FONTE} target="_blank" rel="noreferrer" className="underline">DigiSUS Gestor</a>{atualizado && `, dados de ${atualizado}`}. Atualização automática diária.
+      </p>
+    </section>
+  );
+}
