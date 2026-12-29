@@ -100,10 +100,10 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
         </p>
       </div>
 
-      <PainelDocumentosGestao onSelecionarMunicipio={onSelecionarMunicipio} />
+      <Retratil titulo="Documentos de gestão (DigiSUS)"><PainelDocumentosGestao onSelecionarMunicipio={onSelecionarMunicipio} /></Retratil>
 
       {/* ── POPULAÇÃO ── */}
-      <ProducoesResidentes municipioId="todos" municipioNome="V GERES" />
+      <Retratil titulo="Produções dos residentes"><ProducoesResidentes municipioId="todos" municipioNome="V GERES" /></Retratil>
       <SecaoTitulo icone="" titulo="População" fonte="Fonte: IBGE, Censo 2022. Dados quilombolas e de comunidades indígenas conforme o diagnóstico. Compilado no Diagnóstico Situacional (ESPPE, 2026)." />
 
       <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
@@ -390,6 +390,17 @@ export default function VisaoGeral({ onSelecionarMunicipio }: { onSelecionarMuni
 }
 
 // ── Componentes auxiliares ──────────────────────────────────────────
+
+function Retratil({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <details className="rounded-xl border border-gray-200 bg-white shadow-sm">
+      <summary className="cursor-pointer select-none px-5 py-4 text-sm font-bold text-gray-700 uppercase tracking-wide">
+        {titulo} <span className="text-xs font-normal normal-case text-blue-700">(clique para abrir ou fechar)</span>
+      </summary>
+      <div className="px-3 pb-3">{children}</div>
+    </details>
+  );
+}
 
 function SecaoTitulo({ titulo, fonte }: { icone: string; titulo: string; fonte: string }) {
   return (
